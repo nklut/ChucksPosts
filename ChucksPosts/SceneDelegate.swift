@@ -1,10 +1,3 @@
-//
-//  SceneDelegate.swift
-//  ChucksPosts
-//
-//  Created by Nikita on 15.09.2025.
-//
-
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
@@ -13,10 +6,33 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+
+        guard let scene = (scene as? UIWindowScene) else { return }
+        let window = UIWindow(windowScene: scene)
+        
+        // Feed Nav Controller Setup
+        let randomQuoteNavigationController = UINavigationController()
+        randomQuoteNavigationController.tabBarItem.title = "Random"
+        randomQuoteNavigationController.tabBarItem.image = UIImage(systemName: "square.and.arrow.down.fill")
+        randomQuoteNavigationController.viewControllers = [RandomQuoteVC()]
+        
+        let listQuotesNavigationController = UINavigationController()
+        listQuotesNavigationController.tabBarItem.title = "Quotes"
+        listQuotesNavigationController.tabBarItem.image = UIImage(systemName: "list.bullet.clipboard.fill")
+        listQuotesNavigationController.viewControllers = [QuotesTableVC()]
+        
+        let categoriesQuoteNavigationController = UINavigationController()
+        categoriesQuoteNavigationController.tabBarItem.title = "Categories"
+        categoriesQuoteNavigationController.tabBarItem.image = UIImage(systemName: "folder.fill")
+        categoriesQuoteNavigationController.viewControllers = [RandomQuoteVC()]
+        
+        let tabBarController = UITabBarController()
+        tabBarController.viewControllers = [randomQuoteNavigationController, listQuotesNavigationController, categoriesQuoteNavigationController]
+        
+        window.rootViewController = tabBarController
+        window.makeKeyAndVisible()
+        self.window = window
+        
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
