@@ -1,12 +1,9 @@
 import Foundation
+import RealmSwift
 
-// placeholder
-var quotesList: [ChucksQuote] = []
-//
-
-struct ChucksQuote {
-    var quoteText: String
-    var quoteCategory: String
+class quoteItemRealm: Object {
+    @Persisted var quoteText: String
+    @Persisted var quoteCategory: String
 }
 
 struct ChucksAPIResponse: Codable {
@@ -17,10 +14,13 @@ struct ChucksAPIResponse: Codable {
 final class ChucksQuoteManager {
     
     static let shared = ChucksQuoteManager()
+    var quotesList: [quoteItemRealm] = []
     
-    private init(){}
+    private init() {
+        self.quotesList = fetchQuotes()
+    }
     
-    func getRandomQuote(completion: ((ChucksQuote) -> Void)?)  {
+    func getRandomQuote()  {
         
         guard let url = URL(string: "https://api.chucknorris.io/jokes/random") else {
             print("Invalid Chuck API URL")
@@ -46,25 +46,36 @@ final class ChucksQuoteManager {
             
             do {
                 let message = try JSONDecoder().decode(ChucksAPIResponse.self, from: data)
-                
                 let quoteText = message.value
                 let quoteCat = message.categories.first ?? "Uncategorized"
-                let newQuote = ChucksQuote(quoteText: quoteText, quoteCategory: quoteCat)
+                let realm = try! Realm()
+                let newQuote = quoteItemRealm()
                 
-                completion?(newQuote)
+                newQuote.quoteCategory = quoteCat
+                newQuote.quoteText = quoteText
+                
+                try! realm.write {
+                    realm.add(newQuote)
+                }
+                self.quotesList = self.fetchQuotes()
                 
             } catch {
                 print("Error while parsing. \(error.localizedDescription)")
             }
         }
+        
         task.resume()
     }
-
+    
+    func fetchQuotes() -> [quoteItemRealm] {
+        let realm = try! Realm()
+        return realm.objects(quoteItemRealm.self).map { $0 }
+    }
     
     func getQuotesCategories() -> [String] {
         var categories: [String] = []
         
-        for q in quotesList {
+        for q in fetchQuotes() {
             if !categories.contains(q.quoteCategory) {
                 categories.append(q.quoteCategory)
             }

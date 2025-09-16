@@ -2,8 +2,7 @@ import UIKit
 
 class RandomQuoteVC: UIViewController {
     
-    var tableViewController: QuotesTableVC?
-    private let chucksQuote = ChucksQuoteManager.shared
+    private let chucksQuoteManager = ChucksQuoteManager.shared
     
     private lazy var quoteLabel: UILabel = {
         let view = UILabel()
@@ -26,8 +25,6 @@ class RandomQuoteVC: UIViewController {
         
         return view
     }()
-    
-    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -57,14 +54,7 @@ class RandomQuoteVC: UIViewController {
     }
 
     @objc private func didTapGetQuote() {
-        
-        chucksQuote.getRandomQuote { currentQuote in
-            DispatchQueue.main.async { [self] in
-                self.quoteLabel.text = currentQuote.quoteText
-                quotesList.append(currentQuote)
-            }
-        }
-
+        chucksQuoteManager.getRandomQuote()
+        self.quoteLabel.text = self.chucksQuoteManager.fetchQuotes().last?.quoteText
     }
 }
-

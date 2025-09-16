@@ -2,7 +2,9 @@ import UIKit
 
 class QuotesTableVC: UITableViewController {
     
-    private var currentQuotes: [ChucksQuote] = [] {
+    private var chucksQuoteManager = ChucksQuoteManager.shared
+    
+    private var currentQuotes: [quoteItemRealm] = [] {
         didSet {
             tableView.reloadData()
         }
@@ -15,7 +17,7 @@ class QuotesTableVC: UITableViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        currentQuotes = quotesList
+        currentQuotes = chucksQuoteManager.fetchQuotes()
     }
 
     override func numberOfSections(in tableView: UITableView) -> Int {
