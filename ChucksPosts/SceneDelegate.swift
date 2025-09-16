@@ -24,7 +24,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let categoriesQuoteNavigationController = UINavigationController()
         categoriesQuoteNavigationController.tabBarItem.title = "Categories"
         categoriesQuoteNavigationController.tabBarItem.image = UIImage(systemName: "folder.fill")
-        categoriesQuoteNavigationController.viewControllers = [RandomQuoteVC()]
+        categoriesQuoteNavigationController.viewControllers = [QuotesCategoriesTableVC()]
         
         let tabBarController = UITabBarController()
         tabBarController.viewControllers = [randomQuoteNavigationController, listQuotesNavigationController, categoriesQuoteNavigationController]
