@@ -3,7 +3,7 @@ import UIKit
 class RandomQuoteVC: UIViewController {
     
     var tableViewController: QuotesTableVC?
-    private let chucksQuote = ChucksQuote.shared
+    private let chucksQuote = ChucksQuoteManager.shared
     
     private lazy var quoteLabel: UILabel = {
         let view = UILabel()

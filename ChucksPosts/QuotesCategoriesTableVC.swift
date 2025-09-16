@@ -23,7 +23,7 @@ class QuotesCategoriesTableVC: UITableViewController {
         super.viewWillAppear(animated)
         
         currentQuotes = quotesList
-        quoteCategories = ChucksQuote.shared.getQuotesCategories()
+        quoteCategories = ChucksQuoteManager.shared.getQuotesCategories()
         
 
     }

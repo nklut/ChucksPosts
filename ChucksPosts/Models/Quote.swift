@@ -14,9 +14,9 @@ struct ChucksAPIResponse: Codable {
     var value: String
 }
 
-final class ChucksQuote {
+final class ChucksQuoteManager {
     
-    static let shared = ChucksQuote()
+    static let shared = ChucksQuoteManager()
     
     private init(){}
     
