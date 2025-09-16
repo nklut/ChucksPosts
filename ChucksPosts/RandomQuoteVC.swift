@@ -57,10 +57,14 @@ class RandomQuoteVC: UIViewController {
     }
 
     @objc private func didTapGetQuote() {
-        // Placeholder
-        let quote = chucksQuote.getRandomQuote()
-        quoteLabel.text = quote.quoteText
-        quotesList.append(quote)
+        
+        chucksQuote.getRandomQuote { currentQuote in
+            DispatchQueue.main.async { [self] in
+                self.quoteLabel.text = currentQuote.quoteText
+                quotesList.append(currentQuote)
+            }
+        }
+
     }
 }
 

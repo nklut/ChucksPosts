@@ -8,7 +8,7 @@ class QuotesCategoriesTableVC: UITableViewController {
         }
     }
     
-    private var currentQuotes: [Quote] = [] {
+    private var currentQuotes: [ChucksQuote] = [] {
         didSet {
             tableView.reloadData()
         }
@@ -37,21 +37,18 @@ class QuotesCategoriesTableVC: UITableViewController {
     }
     
     override func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        
         let view = UILabel()
         view.text = quoteCategories[section]
-    
+        view.textAlignment = .center
+        view.font = UIFont.systemFont(ofSize: 20, weight: .semibold)
         return view
-
     }
-
    
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell()
         var config = UIListContentConfiguration.cell()
         
-        config.text = currentQuotes[indexPath.row].quoteCategory
-        config.secondaryText = currentQuotes[indexPath.row].quoteText
+        config.text = currentQuotes[indexPath.row].quoteText
         cell.contentConfiguration = config
 
         return cell

@@ -1,41 +1,65 @@
+import Foundation
 
 // placeholder
-var quotesList: [Quote] = []
+var quotesList: [ChucksQuote] = []
 //
 
-struct Quote {
-    let quoteText: String
-    let quoteCategory: String
+struct ChucksQuote {
+    var quoteText: String
+    var quoteCategory: String
 }
 
+struct ChucksAPIResponse: Codable {
+    var categories: [String]
+    var value: String
+}
 
-class ChucksQuote {
+final class ChucksQuote {
     
     static let shared = ChucksQuote()
     
     private init(){}
     
-    func getRandomQuote() -> Quote {
-        // Placeholder
-        let rn = Int.random(in: 1...100)
-        let quoteText = "Random quote n\(rn)"
-        let quoteCategory = "Joke\(rn - 1)"
+    func getRandomQuote(completion: ((ChucksQuote) -> Void)?)  {
         
-        let quote = Quote(quoteText: quoteText, quoteCategory: quoteCategory)
+        guard let url = URL(string: "https://api.chucknorris.io/jokes/random") else {
+            print("Invalid Chuck API URL")
+            return
+        }
         
-        return quote
+        let task = URLSession.shared.dataTask(with: url) { data, response, error in
+            
+            if let error = error {
+                print("URL Request Error: \(error.localizedDescription)")
+                return
+            }
+            
+            guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
+                print("URL Response error")
+                return
+            }
+            
+            guard let data else {
+                print("Empty response")
+                return
+            }
+            
+            do {
+                let message = try JSONDecoder().decode(ChucksAPIResponse.self, from: data)
+                
+                let quoteText = message.value
+                let quoteCat = message.categories.first ?? "Uncategorized"
+                let newQuote = ChucksQuote(quoteText: quoteText, quoteCategory: quoteCat)
+                
+                completion?(newQuote)
+                
+            } catch {
+                print("Error while parsing. \(error.localizedDescription)")
+            }
+        }
+        task.resume()
     }
-    
-    func addQuoteToList() {
-        
-    }
-    
-    func getQuotesList() -> [Quote] {
-        
-        // Placeholder
-        return quotesList
 
-    }
     
     func getQuotesCategories() -> [String] {
         var categories: [String] = []

@@ -2,7 +2,7 @@ import UIKit
 
 class QuotesTableVC: UITableViewController {
     
-    private var currentQuotes: [Quote] = [] {
+    private var currentQuotes: [ChucksQuote] = [] {
         didSet {
             tableView.reloadData()
         }
@@ -26,13 +26,12 @@ class QuotesTableVC: UITableViewController {
         return currentQuotes.count
     }
 
-   
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = UITableViewCell()
         var config = UIListContentConfiguration.cell()
         
-        config.text = currentQuotes[indexPath.row].quoteCategory
-        config.secondaryText = currentQuotes[indexPath.row].quoteText
+        config.text = currentQuotes[indexPath.row].quoteText
+        config.secondaryText = "Category: " + currentQuotes[indexPath.row].quoteCategory
         cell.contentConfiguration = config
 
         return cell
